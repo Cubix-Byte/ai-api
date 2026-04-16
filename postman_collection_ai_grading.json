@@ -1,0 +1,279 @@
+{
+  "info": {
+    "name": "AI Grading API",
+    "description": "Postman collection for testing AI-powered exam grading endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "ai-grading-collection"
+  },
+  "item": [
+    {
+      "name": "AI API - Grade Single Question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "description": "Optional authentication token"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questionId\": \"507f1f77bcf86cd799439011\",\n  \"questionText\": \"Explain the process of photosynthesis in plants. Include the main stages and the role of chlorophyll.\",\n  \"studentAnswer\": \"Photosynthesis happens when plants use sunlight to make food. They use chlorophyll which is green and captures light. The process makes oxygen and glucose from carbon dioxide and water. There are light reactions and dark reactions.\",\n  \"questionType\": \"Long Answers\",\n  \"maxMarks\": 10,\n  \"difficulty\": \"Medium\",\n  \"fileIds\": [\"507f1f77bcf86cd799439030\", \"507f1f77bcf86cd799439031\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ai/api/v1/grading/grade-question",
+          "host": ["{{baseUrl}}"],
+          "path": ["ai", "api", "v1", "grading", "grade-question"]
+        },
+        "description": "Grades a single question using AI. For subjective questions (Short/Long Answers), provide fileIds to extract content from files. AI will analyze source files first, then grade the student answer. Note: correctAnswer is optional - only required for MCQs/True-False."
+      },
+      "response": []
+    },
+    {
+      "name": "AI API - Grade MCQ Question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questionId\": \"507f1f77bcf86cd799439012\",\n  \"questionText\": \"What is the primary function of mitochondria?\",\n  \"correctAnswer\": \"Cellular respiration and ATP production\",\n  \"explanation\": \"Mitochondria are the powerhouses of the cell, responsible for producing ATP through cellular respiration.\",\n  \"studentAnswer\": \"Cellular respiration and ATP production\",\n  \"questionType\": \"MCQs\",\n  \"maxMarks\": 2,\n  \"difficulty\": \"Easy\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ai/api/v1/grading/grade-question",
+          "host": ["{{baseUrl}}"],
+          "path": ["ai", "api", "v1", "grading", "grade-question"]
+        },
+        "description": "Example of MCQ grading (auto-graded, no AI needed)"
+      },
+      "response": []
+    },
+    {
+      "name": "AI API - Grade True/False Question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questionId\": \"507f1f77bcf86cd799439013\",\n  \"questionText\": \"DNA is found only in the nucleus of eukaryotic cells.\",\n  \"correctAnswer\": \"false\",\n  \"explanation\": \"DNA is also found in mitochondria and chloroplasts, not just the nucleus.\",\n  \"studentAnswer\": \"false\",\n  \"questionType\": \"True/False\",\n  \"maxMarks\": 1,\n  \"difficulty\": \"Easy\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ai/api/v1/grading/grade-question",
+          "host": ["{{baseUrl}}"],
+          "path": ["ai", "api", "v1", "grading", "grade-question"]
+        },
+        "description": "Example of True/False grading (auto-graded, no AI needed)"
+      },
+      "response": []
+    },
+    {
+      "name": "AI API - Grade Short Answer Question",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questionId\": \"507f1f77bcf86cd799439014\",\n  \"questionText\": \"Describe the main difference between prokaryotic and eukaryotic cells.\",\n  \"studentAnswer\": \"Prokaryotic cells don't have a nucleus, but eukaryotic cells do. Eukaryotic cells also have organelles.\",\n  \"questionType\": \"Short Answers\",\n  \"maxMarks\": 5,\n  \"difficulty\": \"Medium\",\n  \"fileIds\": [\"507f1f77bcf86cd799439032\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ai/api/v1/grading/grade-question",
+          "host": ["{{baseUrl}}"],
+          "path": ["ai", "api", "v1", "grading", "grade-question"]
+        },
+        "description": "Example of Short Answer grading with fileIds. AI extracts content from files, analyzes it, then grades the student answer. No correctAnswer needed for subjective questions."
+      },
+      "response": []
+    },
+    {
+      "name": "AI API - Grade Fill in the Blanks (with correctAnswer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questionId\": \"507f1f77bcf86cd799439015\",\n  \"questionText\": \"The process by which plants convert light energy into chemical energy is called __________.\",\n  \"correctAnswer\": \"photosynthesis\",\n  \"explanation\": \"Photosynthesis is the biological process that converts light energy into stored chemical energy.\",\n  \"studentAnswer\": \"photo synthesis\",\n  \"questionType\": \"Fill in the Blanks\",\n  \"maxMarks\": 2,\n  \"difficulty\": \"Easy\",\n  \"sourceContent\": \"Photosynthesis is the process by which plants, algae, and certain bacteria convert light energy from the sun into chemical energy stored in glucose molecules. This process is fundamental to life on Earth as it produces oxygen and organic compounds.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ai/api/v1/grading/grade-question",
+          "host": ["{{baseUrl}}"],
+          "path": ["ai", "api", "v1", "grading", "grade-question"]
+        },
+        "description": "Example of Fill in the Blanks grading (uses AI for semantic similarity)"
+      },
+      "response": []
+    },
+    {
+      "name": "AI API - Grade Entire Attempt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "description": "Required for storage-api file extraction"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"attemptId\": \"507f1f77bcf86cd799439020\",\n  \"examId\": \"507f1f77bcf86cd799439010\",\n  \"questions\": [\n    {\n      \"questionId\": \"507f1f77bcf86cd799439011\",\n      \"questionText\": \"What is the primary function of mitochondria?\",\n      \"correctAnswer\": \"Cellular respiration and ATP production\",\n      \"explanation\": \"Mitochondria produce ATP through cellular respiration.\",\n      \"studentAnswer\": \"Cellular respiration and ATP production\",\n      \"questionType\": \"MCQs\",\n      \"maxMarks\": 2,\n      \"difficulty\": \"Easy\"\n    },\n    {\n      \"questionId\": \"507f1f77bcf86cd799439012\",\n      \"questionText\": \"DNA is found only in the nucleus.\",\n      \"correctAnswer\": \"false\",\n      \"explanation\": \"DNA is also found in mitochondria and chloroplasts.\",\n      \"studentAnswer\": \"false\",\n      \"questionType\": \"True/False\",\n      \"maxMarks\": 1,\n      \"difficulty\": \"Easy\"\n    },\n    {\n      \"questionId\": \"507f1f77bcf86cd799439013\",\n      \"questionText\": \"Explain the difference between mitosis and meiosis.\",\n      \"studentAnswer\": \"Mitosis makes two identical cells for growth. Meiosis makes four different cells for reproduction. Meiosis has two divisions.\",\n      \"questionType\": \"Short Answers\",\n      \"maxMarks\": 5,\n      \"difficulty\": \"Medium\"\n    },\n    {\n      \"questionId\": \"507f1f77bcf86cd799439014\",\n      \"questionText\": \"Describe the process of protein synthesis in detail, including transcription and translation.\",\n      \"studentAnswer\": \"Protein synthesis happens in two steps. First, DNA is copied into mRNA in the nucleus through transcription. Then mRNA goes to the ribosome where it's read and amino acids are assembled into a protein. This is called translation.\",\n      \"questionType\": \"Long Answers\",\n      \"maxMarks\": 10,\n      \"difficulty\": \"Hard\"\n    }\n  ],\n  \"fileIds\": [\"507f1f77bcf86cd799439030\", \"507f1f77bcf86cd799439031\", \"507f1f77bcf86cd799439032\"]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/ai/api/v1/grading/grade-attempt",
+          "host": ["{{baseUrl}}"],
+          "path": ["ai", "api", "v1", "grading", "grade-attempt"]
+        },
+        "description": "Grades an entire exam attempt. MCQs/True-False require correctAnswer (auto-graded). Short/Long Answers use fileIds - AI extracts content from files, analyzes it, then grades. Each question result includes independent marksObtained (not cumulative)."
+      },
+      "response": []
+    },
+    {
+      "name": "Academic API - Auto-grade Single Attempt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "description": "Required: Teacher/Admin authentication token"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{academicApiUrl}}/academy/api/v1/grading/auto-grade/{{attemptId}}",
+          "host": ["{{academicApiUrl}}"],
+          "path": ["academy", "api", "v1", "grading", "auto-grade", "{{attemptId}}"],
+          "variable": [
+            {
+              "key": "attemptId",
+              "value": "507f1f77bcf86cd799439020",
+              "description": "The ID of the exam attempt to grade"
+            }
+          ]
+        },
+        "description": "Triggers AI grading for a single submitted exam attempt. Requires valid attemptId from a submitted exam."
+      },
+      "response": []
+    },
+    {
+      "name": "Academic API - Auto-grade All Attempts for Exam",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}",
+            "description": "Required: Teacher/Admin authentication token"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{academicApiUrl}}/academy/api/v1/grading/auto-grade-exam/{{examId}}",
+          "host": ["{{academicApiUrl}}"],
+          "path": ["academy", "api", "v1", "grading", "auto-grade-exam", "{{examId}}"],
+          "variable": [
+            {
+              "key": "examId",
+              "value": "507f1f77bcf86cd799439010",
+              "description": "The ID of the exam to grade all submitted attempts for"
+            }
+          ]
+        },
+        "description": "Bulk grades all submitted attempts for a specific exam. Requires teacher/admin permissions."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3005",
+      "type": "string",
+      "description": "AI API base URL (default: http://localhost:3005)"
+    },
+    {
+      "key": "academicApiUrl",
+      "value": "http://localhost:3003",
+      "type": "string",
+      "description": "Academic API base URL (default: http://localhost:3003)"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string",
+      "description": "JWT authentication token (get from login endpoint)"
+    }
+  ]
+}
+

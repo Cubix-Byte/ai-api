@@ -1,0 +1,1 @@
+This is a test document for PDF extraction. It contains some sample text that should be extractable.
